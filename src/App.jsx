@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { useAuth, RedirectToSignIn, SignedIn, SignedOut } from '@clerk/clerk-react';
 import { useStore } from './store/useStore';
 import Home from './pages/Home';
+import PageVisitTracker from './components/common/PageVisitTracker';
 
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Builder = lazy(() => import('./pages/Builder'));
@@ -28,6 +29,7 @@ function AuthStoreSynchronizer() {
 function App() {
   return (
     <Router>
+      <PageVisitTracker site="coverletter" />
       <AuthStoreSynchronizer />
       <SignedIn>
         <Suspense fallback={null}>
